@@ -4,7 +4,7 @@ export const metaData = {
   name: "Christian Susanto",
   ogImage: "/opengraph-image.png",
   description:
-    "A clean, fast, and lightweight portfolio template built with Next.js, Vercel, and Tailwind CSS for optimal performance.",
+    "Christian Susanto is a software engineer on the OneDrive Sync Client Core Sync team at Microsoft, interested in distributed systems, performance, and backend engineering.",
 };
 
 export const socialLinks = {
