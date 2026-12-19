@@ -2,13 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-::selection {
-  background-color: #47a3f3;
-  color: #fefefe;
-}
-
 /* Light theme colors */
 :root {
+  --page-bg: #f8f8f6;
+  --ink: #16171b;
+  --muted: #595c64;
+  --accent: #2444cb;
+  --line: #d9dadd;
   --sh-class: #2d5e9d;
   --sh-identifier: #354150;
   --sh-sign: #8996a3;
@@ -22,7 +22,11 @@
 
 /* Dark theme colors */
 .dark {
-  background-color: #121212;
+  --page-bg: #121317;
+  --ink: #f0f1f2;
+  --muted: #acadba;
+  --accent: #9aafff;
+  --line: #31333c;
   --sh-class: #4c97f8;
   --sh-identifier: white;
   --sh-sign: #8996a3;
@@ -34,12 +38,74 @@
   --sh-entity: #e25a1c;
 }
 
-html {
-  min-width: 360px;
+body {
+  background: var(--page-bg);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--page-bg);
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 2;
+  left: 1rem;
+  top: 1rem;
+  padding: .65rem 1rem;
+  color: var(--page-bg);
+  background: var(--ink);
+  transform: translateY(-180%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+.site-shell {
+  width: min(100% - 40px, 43rem);
+  margin-inline: auto;
+}
+
+.site-nav, .site-footer, .site-footer a, .site-nav a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.site-nav, .site-footer {
+  justify-content: space-between;
+  padding: 26px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.site-nav { gap: clamp(14px, 3vw, 36px); color: var(--ink); }
+.site-nav a:first-child { margin-right: auto; }
+.site-nav a:hover, .site-footer a:hover, .theme-toggle:hover { color: var(--accent); }
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+}
+
+.theme-icon { margin: 9px; width: 18px; height: 18px; }
+.site-footer { border-top: 1px solid var(--line); }
+.site-footer small { font-size: 13px; }
+
+@media (max-width: 480px) {
+  .site-nav { padding: 16px 0; font-size: 13px; gap: 12px; }
 }
 
 .prose {
-  @apply text-[#000000] dark:text-[#FFFFFF];
+  color: var(--ink);
 }
 
 .prose .anchor {

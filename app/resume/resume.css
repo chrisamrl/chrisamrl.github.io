@@ -1,0 +1,59 @@
+.resume header { padding-block: 2rem 3rem; }
+
+.resume-bar {
+  color: var(--muted);
+  font: .9rem ui-monospace, monospace;
+  margin-bottom: 1.5rem;
+}
+
+.resume h1 {
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-weight: 550;
+  letter-spacing: -.06em;
+  line-height: 1;
+}
+
+.resume .connect { flex-wrap: wrap; margin-top: 1.25rem; }
+.resume .connect a { color: var(--accent); }
+.resume li { grid-template-columns: 1fr auto; gap: .2rem 1rem; }
+.resume li strong { font-size: 1.1em; }
+.resume li div, .resume li p { grid-column: 1 / -1; }
+.resume li p { max-width: 44em; }
+.resume dt { font-weight: 600; }
+.resume dd { color: var(--muted); }
+.resume dd + dt { margin-top: 1rem; }
+
+@media screen and (max-width: 550px) {
+  .resume header { padding-block: 1rem 2rem; }
+  .resume .connect a:first-child { width: 100%; }
+  .resume li { grid-template-columns: 1fr; }
+  .resume li div { grid-row: auto; }
+  .resume li p { margin-top: .25rem; }
+}
+
+@media print {
+  .site-shell:has(.resume) {
+    --ink: #111;
+    --muted: #333;
+    --accent: #111;
+    --line: #ccc;
+    width: 100%;
+    font-size: 10pt;
+  }
+
+  body:has(.resume) { background: white; color: #111; }
+  .site-shell:has(.resume) > header, .site-shell:has(.resume) > footer,
+  .resume-bar { display: none; }
+  .resume header { padding: 0 0 12pt; }
+  .resume h1 { font-size: 24pt; }
+  .resume .connect { margin-top: 6pt; font-size: 9pt; gap: 12pt; }
+  .resume .connect a[href^="https"] { font-size: 0; }
+  .resume .connect a[href^="https"]::after { content: attr(href); font-size: 9pt; }
+  .resume section { display: block; padding-block: 8pt; }
+  .resume h2 { font-size: 13pt; margin-bottom: 6pt; break-after: avoid; }
+  .resume li { font-size: 10pt; line-height: 1.3; row-gap: 1pt; break-inside: avoid; }
+  .resume li span { font-size: 9pt; }
+  .resume li p { line-height: 1.3; max-width: none; }
+  .resume li + li { border: 0; margin-top: 7pt; padding: 0; }
+  .resume dd + dt { margin-top: 4pt; }
+}
